@@ -1,4 +1,4 @@
-# Project Charter
+# Airbnb Regulation
 
 ## 1. Project Title and Description
 
