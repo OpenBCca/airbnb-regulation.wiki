@@ -60,7 +60,9 @@
 - **Project Lead**: Yang
 - **Project Manager**: Tony
 - **Team Members**:
-    - [List team members and roles]
+    - Nam (Policy Evalution Module Lead)
+    - Mangat (Injestion Module Lead)
+    - Alja (Report Module Lead)
 
 ## 8. Resources Required
 - compute: workers/cron jobs
