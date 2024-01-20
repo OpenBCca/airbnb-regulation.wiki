@@ -1,0 +1,10 @@
+* https://www2.gov.bc.ca/gov/content/housing-tenancy/short-term-rentals/short-term-rental-legislation
+* http://insideairbnb.com/get-the-data
+* http://insideairbnb.com/vancouver/
+* https://developer.api.bcregistry.gov.bc.ca/business-api
+* https://twitter.com/mortimer_1/status/1704329281101242719
+* https://bc.ctvnews.ca/this-is-a-very-serious-issue-growing-concerns-over-illegal-airbnb-listings-flooding-the-vancouver-market-1.6492769
+* https://www.cbc.ca/news/canada/british-columbia/airbnb-bc-housing-1.7053382
+* https://vancouver.citynews.ca/2023/10/16/bc-airbnb-rentals-legislation/
+* https://opendata.vancouver.ca/explore/dataset/business-licences/table/?disjunctive.status&disjunctive.businesssubtype&sort=-licencenumber&q=24-153798
+* https://docs.google.com/document/d/1dme5AeFx59RWSqZfNXmG8Dq9HozX48jBmsOzJT_FyFY/edit
