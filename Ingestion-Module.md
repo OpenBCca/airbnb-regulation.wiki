@@ -24,7 +24,19 @@ In order to ensure Airbnb compliance with local rules and regulations, data scra
 - Collecting extensive information beyond the specified data points.
 
 ### Overview
+![image](https://github.com/OpenBCca/airbnb-regulation/assets/19850401/04b0236b-1e65-4865-b15b-796e0158939b)
+
 
 ### Detailed Design
+#### Scrapper
+- Using Puppeteer || selenium to scrap data from airBnb (nodeJS)
+#### Data Validator
+- Validates data before being handled by repository
+#### Repository
+- Deals with writing date to some persistent storage(a csv file for now)
+
+### Contracts
+#### Listing
+- Stores data for the airBnB listing. Currently will contain three value: airBnb ID, registration ID and location
 
 ### Alternative Design
