@@ -13,8 +13,7 @@ In order to ensure Airbnb compliance with local rules and regulations, data scra
 ### Scope
 
 - Scrapping only Vancouver listing
-- Getting only limited information like location and registration number
-- airBnb ID
+- Getting only limited information like location, registration number and airBnb ID
 
 ### Goals
 
