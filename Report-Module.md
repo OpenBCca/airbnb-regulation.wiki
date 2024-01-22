@@ -6,55 +6,94 @@ Author: Alja Cekada
 
 Reviewer(s): Yang Su
 
-## Context
-The Report Module aims to provide a comprehensive system for generating and storing reports based on data fetched from a listing store. The primary objective is to handle both mock and real data, which is validated by evaluation module, and produce reports on particular cadence for each listing for further analysis.
+## Goal
+The primary objective is to generate report based on the fetched listings from the policy evaluation module.
+
+## Overview
+The Report Module is responsible for generating reports for each individual listing. It initiates this process by retrieving listing data from the listing store on a particular cadence via the listing repository, following the Listing Store Contract. The report generation service then sends the acquired data to the policy evaluation module based on the Policy Evaluation Contract. After receiving evaluated data, the report generation module generates reports as defined in the Report Generation Contract. These generated reports are stored in a dedicated storage via the report storage repository for potential analysis.
 
 ## Scope
-* Which policy is being violated
-* Location of the listing
+- In Scope:
+    - Generating report based on the listings recieved from policy evaluation module
+- Out of Scope:
+    - Sorting/Grouping of reports
+    - UI for displaying reports
 
-## Goals
+## Architecture Flow
 1. Fetch data from the listing store.
 2. Send fetched data to the policy evaluation module.
-3. Receive data from the policy evaluation module.
+3. Receive evaluated data from the policy evaluation module.
 4. Generate report for each listing.
 5. Save generated reports.
 
-## Non-goals
-* Sorting/Grouping of reports
-* UI for displaying reports
+## Architecture Diagram
+![architecture diagram](https://gcdnb.pbrd.co/images/VtGHG6QuUVox.jpg?o=1)
 
-## Overview
-The Report Module is responsible for generating reports for each individual listing. It initiates this process by retrieving listing data from the listing store via the listing repository. The module responsible for fetching new listings checks if there are new listings in the listing store on a particular cadence and forwards the acquired data to the policy evaluation module for assessment. The module responsible for pulling evaluated data, via the evaluated data repository, sends the evaluated data to the report generation module, which generates the report. In the event of a policy violation, the specific policy being violated is documented with the listing location. These generated reports are stored in a dedicated storage via the report storage repository for potential analysis.
+## Architecture Details
 
-![architecture diagram](https://gcdnb.pbrd.co/images/l3vkISvg4FMA.jpg?o=1)
+### Contracts
+Contracts are established between components to ensure seamless interaction. Key contracts include:
+1. **Listing Store Contract:** Defines how data is fetched from the listing store, including the format and expected response.
+* Listing ID
+* Listing address
+* Registration number
+* Number of rooms
+* *Additional data that evaluation module needs*
 
-## Detailed Design
+2. **Policy Evaluation Contract:** Describes the data format sent to the policy evaluation module and the expected format of the response.
+* Listing ID
+* Registration number
+* Number of rooms
+* *Additional data that evaluation module needs*
+
+3. **Report Generation Contract:** Specifies the input data required for report generation and the format of the generated HTML reports.
+* Listing ID
+* Listing address
+* Description of violation ('Violates policy X because of Y' or N/A if doesn't violate any policies)
+
+*Decided not to include host details because of privacy concerns.*
+
+#### Listing Store
+Listing Store is locally saved CSV file with listing data.
+
+#### Report Store and report format
+Report Store is locally saved HTML file. Reports will follow a standardized format using the Jinja template engine. The report format will include:
+
+``` HTML
+<body>
+    <table>
+        <tr>
+            <th>Listing ID</th>
+            <th>Listing Address</th>
+            <th>Description of Violation</th>
+        </tr>
+        <tr>
+            <td>189356</td>
+            <td>123 Main Street</td>
+            <td>Violates policy X because of Y</td>
+        </tr>
+        <tr>
+            <td>345709</td>
+            <td>456 Oak Avenue</td>
+            <td>N/A</td>
+        </tr>
+    </table>
+</body>
+```
 
 ### Tools:
-
-* language: python
-* backend: fastapi (high performance, asynchronous programming, automatic data validation, enforces RESTful API design)
-* database: postgresql (support for complex queries, indexing, and analytics functions)
-* data storage: csv (used for simple flat data)
-* report generation: jinja
-
-
-### Report Format
-Reports will be generated in HTML and will follow a standardized format using the Jinja template engine. The report format will include:
-- Listing Details: Information about the listing, fetched from the listing store.
-- Policy Violations: Clearly indicating whether the listing violates any policies and, if so, specifying the violated policies.
-- Additional Details: Any other relevant details or insights obtained during the policy evaluation.
-
-## Contracts
-Contracts are established between components to ensure seamless interaction. Key contracts include:
-1. Listing Store Interaction Contract: Defines how data is fetched from the listing store, including the format and expected response.
-2. Policy Evaluation Contract: Describes the data format sent to the policy evaluation module and the expected format of the response.
-3. Report Generation Contract: Specifies the input data required for report generation and the format of the generated HTML reports.
+* Language: Python
+* Report generation: Jinja
+* Data store: files stored locally
 
 ## Testing Strategies
 Testing is crucial to ensure the reliability and correctness of the Report Module. The following testing strategies will be employed:
 
-1. Unit Testing: Individual components, such as data fetchers and report generators, will undergo unit testing to verify their functionality in isolation.
-2. Integration Testing: Testing the interactions between components to ensure seamless data flow and proper integration.
-3. End-to-End Testing: Comprehensive testing of the entire system, including fetching data, policy evaluation, report generation, and local saving.
+1. Unit Testing:
+* Check if listing repository is being created.
+* Check if listing is being fetched from listing repo.
+* Test if the evaluator is being called for each fetched listing.
+* Check if the report file is being generated:
+
+2. Integration Testing:
+* Check if report generation service generates HTML report with expected data.
