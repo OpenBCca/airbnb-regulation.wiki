@@ -35,7 +35,11 @@ The Report Module is responsible for generating reports for each individual list
 Contracts are established between components to ensure seamless interaction. Key contracts include:
 
 #### 1. **Listing Store Contract:**
-Defines how data is fetched from the listing store, including the format and expected response.
+Defines how data is fetched from the listing store.
+
+Format: CSV
+
+Expected data:
 * Listing ID
 * Listing address
 * Registration number
@@ -43,14 +47,24 @@ Defines how data is fetched from the listing store, including the format and exp
 * *Additional data that evaluation module needs*
 
 #### 2. **Policy Evaluation Contract:**
-Describes the data format sent to the policy evaluation module and the expected format of the response.
+Describes the data format sent to the policy evaluation module.
+
+Format: *need to agree on*
+
+Expected data:
 * Listing ID
 * Registration number
 * Number of rooms
 * *Additional data that evaluation module needs*
 
 #### 3. **Report Generation Contract:**
-Specifies the input data required for report generation and the format of the generated HTML reports.
+Specifies the input and output of report generation.
+
+Input format: *need to agree on*
+
+Output format: HTML
+
+Expected data:
 * Listing ID
 * Listing address
 * Description of violation ('Violates policy X because of Y' or N/A if doesn't violate any policies)
