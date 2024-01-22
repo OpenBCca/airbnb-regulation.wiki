@@ -33,30 +33,34 @@ The Report Module is responsible for generating reports for each individual list
 
 ### Contracts
 Contracts are established between components to ensure seamless interaction. Key contracts include:
-1. **Listing Store Contract:** Defines how data is fetched from the listing store, including the format and expected response.
+
+#### 1. **Listing Store Contract:**
+Defines how data is fetched from the listing store, including the format and expected response.
 * Listing ID
 * Listing address
 * Registration number
 * Number of rooms
 * *Additional data that evaluation module needs*
 
-2. **Policy Evaluation Contract:** Describes the data format sent to the policy evaluation module and the expected format of the response.
+#### 2. **Policy Evaluation Contract:**
+Describes the data format sent to the policy evaluation module and the expected format of the response.
 * Listing ID
 * Registration number
 * Number of rooms
 * *Additional data that evaluation module needs*
 
-3. **Report Generation Contract:** Specifies the input data required for report generation and the format of the generated HTML reports.
+#### 3. **Report Generation Contract:**
+Specifies the input data required for report generation and the format of the generated HTML reports.
 * Listing ID
 * Listing address
 * Description of violation ('Violates policy X because of Y' or N/A if doesn't violate any policies)
 
 *Decided not to include host details because of privacy concerns.*
 
-#### Listing Store
+### Listing Store
 Listing Store is locally saved CSV file with listing data.
 
-#### Report Store and report format
+### Report Store and report format
 Report Store is locally saved HTML file. Reports will follow a standardized format using the Jinja template engine. The report format will include:
 
 ``` HTML
