@@ -43,8 +43,6 @@ Expected data:
 * Listing ID
 * Listing address
 * Registration number
-* Number of rooms
-* *Additional data that evaluation module needs*
 
 #### 2. **Policy Evaluation Contract:**
 Describes the data format sent to the policy evaluation module.
@@ -54,8 +52,7 @@ Format: *need to agree on*
 Expected data:
 * Listing ID
 * Registration number
-* Number of rooms
-* *Additional data that evaluation module needs*
+* Listing address
 
 #### 3. **Report Generation Contract:**
 Specifies the input and output of report generation.
