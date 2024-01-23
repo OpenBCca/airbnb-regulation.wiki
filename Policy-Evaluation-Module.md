@@ -28,4 +28,30 @@ To determine illegal rental listings on Airbnb, it is important to make sure bus
 
 ### Detailed Design
 
+The policy module contains policies that map to the corresponding Airbnb listing field. For the MVP, the objective is to verify each listing's license number. The license number status is determined by verifying matching license number (and house address) from a government official database, such as City of Vancouver Open Data Portal. Thus, a service/API handler is also needed in this module to call and pull data from the database.
+
+![image](https://github.com/OpenBCca/airbnb-regulation/assets/32988140/47058664-3335-4204-9937-4fb13be88ac3)
+
+The listing and policy mapping can be implemented with the Strategy Pattern, which focuses on isolating the policy for each listing info if we expand from registration number validation. Note that the API data layer is truncated in this diagram.
+
+![image](https://github.com/OpenBCca/airbnb-regulation/assets/32988140/48ff2017-04ec-4106-be7c-69d2d4fed3fc)
+
 ### Alternative Design
+
+_TBD_
+
+### Contracts
+
+This module takes input from the Report Module by processing the report (csv/json/excel) into a 2D tabular data format (e.g. pandas DataFrame). The table can then be appended with a column showing license number status and returned to the Report Module.
+
+### Testing Methods
+
+#### Unit Testing
+
+- Test each policy algorithm with defined inputs and expected outputs
+- Test API endpoints for valid/invalid inputs for the policies
+
+#### Integration Testing
+
+- Test API service integration with policies using mocking libraries
+- Test API responses/error handling
