@@ -9,10 +9,16 @@ Reviewer(s): Yang Su
 ### Context
 
 To determine illegal rental listings on Airbnb, it is important to make sure business registry for each listing is validated. A system composed of policies and rules needs to be set up to effectively handle a large number of listings. 
+
 ### Scope
 
-- Refer to short term rental legislation guidelines from BC and specific cities in Metro Vancouver 
-- Target only residential listings with registration number on Airbnb
+- Refer to short term rental legislation guidelines from BC and specific cities in Metro Vancouver
+    - For starters, the following criteria will be assessed:
+       - Valid registration number (uniqueness, expiration, status) (**MVP focus**)
+       - Number of rental days (under 30 consecutive days is considered short-term)
+       - Location (for example, Burnaby allows short-term rental for max 90 nights/year, Vancouver does not have this)
+- Target only residential listings with registration number on Airbnb.
+
 ### Goals
 
 - Validate listings by verifying info such as in Airbnb posts
@@ -24,7 +30,10 @@ To determine illegal rental listings on Airbnb, it is important to make sure bus
 - Categorize short-term and long-term rentals 
 - Display PII with illegal listings
 - Access homeowners' personal data
+
 ### Overview
+
+The policy module takes listings from report module, applies and processes appropriate policies, and returns evaluated listings to the report module. It is designed to verify Airbnb listing in different criteria with sources from BC rental legislation and BC open service/database. 
 
 ### Detailed Design
 
