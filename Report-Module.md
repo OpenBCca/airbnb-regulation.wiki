@@ -76,20 +76,26 @@ Report Store is locally saved HTML file. Reports will follow a standardized form
 
 ``` HTML
 <body>
-    <table>
+     <table>
         <tr>
             <th>Listing ID</th>
             <th>Listing Address</th>
-            <th>Description of Violation</th>
+            <th>Policy X Violation</th>
+            <th>Policy Y Violation</th>
+            <th>Policy Z Violation</th>
         </tr>
         <tr>
             <td>189356</td>
             <td>123 Main Street</td>
-            <td>Violates policy X because of Y</td>
+            <td>Yes</td>
+            <td>No</td>
+            <td>No</td>
         </tr>
         <tr>
             <td>345709</td>
             <td>456 Oak Avenue</td>
+            <td>No</td>
+            <td>N/A</td>
             <td>N/A</td>
         </tr>
     </table>
