@@ -88,7 +88,8 @@ Output format: HTML
 Expected data:
 * Listing ID
 * Listing address
-* Policy name and if it's violated
+* Policy name
+* Violation status (indicating whether the policy is violated or not)
 
 *Decided not to include host details because of privacy concerns.*
 
