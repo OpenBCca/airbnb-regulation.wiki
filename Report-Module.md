@@ -30,6 +30,28 @@ The Report Module is responsible for generating reports for each individual list
 ![architecture diagram](https://gcdnb.pbrd.co/images/VtGHG6QuUVox.jpg?o=1)
 
 ## Architecture Details
+The architecture of report the generation module involves applying principles like abstraction and separation of concerns to facilitate potential changes in output formats or layouts in the future.
+
+### Report Generation Service
+Report Generation Service architecture involves a constructor that initializes components such as a report generator, listing store, report store, and policy evaluator. The service's main method, evaluate_and_generate_report, orchestrates the process by retrieving listing data, evaluating data with the policy evaluator, generating a report, constructing a filename, and saving the report. 
+
+This design allows for easy replacement of individual components, ensuring flexibility and future-proofing against changes in report formats or storage methods.
+
+``` python
+class ReportGenerationService:
+    def __init__(self, report_generator, listing_store, report_store):
+        self.report_generator = report_generator
+        self.listing_store = listing_store
+        self.report_store = report_store
+        self.policy_evaluator = policy_evaluator
+
+    def evaluate_and_generate_report(self, listing_id):
+        data = self.listing_store.get_listing_data(listing_id)
+        evaluated_data = self.policy_evaluator.evaluate(data)
+        report = self.report_generator.generate_report(evaluated_data)
+        filename = f"report_{listing_id}.{self.report_generator.output_format}"
+        self.report_store.save_report(report, filename)
+```
 
 ### Contracts
 Contracts are established between components to ensure seamless interaction. Key contracts include:
@@ -64,7 +86,7 @@ Output format: HTML
 Expected data:
 * Listing ID
 * Listing address
-* Description of violation ('Violates policy X because of Y' or N/A if doesn't violate any policies)
+* Policy name and if it's violated
 
 *Decided not to include host details because of privacy concerns.*
 
