@@ -72,7 +72,7 @@ Expected data:
 Listing Store is locally saved CSV file with listing data.
 
 ### Report Store and report format
-Report Store is locally saved HTML file. Reports will follow a standardized format using the Jinja template engine. The report format will include:
+Report Store is locally saved HTML file. Reports will follow a standardized format using the Jinja template engine. The format of the report includes a table containing information such as Listing ID, Listing Address, and violations for specific policies (Policy X, Policy Y, Policy Z). Each row in the table corresponds to a specific listing, providing a clear overview of policy compliance for each property. The values in the table indicate whether a listing violates a particular policy, with "Yes" indicating a violation, "No" indicating compliance, and "N/A" indicating that the policy is not applicable to the listing.
 
 ``` HTML
 <body>
