@@ -10,7 +10,7 @@ Reviewer(s): Yang Su
 The primary objective is to generate report based on the fetched listings from the policy evaluation module.
 
 ## Overview
-The Report Module is responsible for generating reports for each individual listing. It initiates this process by retrieving listing data from the listing store on a particular cadence via the listing repository, following the Listing Store Contract. The report generation service then sends the acquired data to the policy evaluation module based on the Policy Evaluation Contract. After receiving evaluated data, the report generation module generates reports as defined in the Report Generation Contract. These generated reports are stored in a dedicated storage via the report storage repository for potential analysis.
+The Report Module is responsible for generating reports for each individual listing. It initiates this process by retrieving listing data from the listing store on a particular cadence via the listing repository, following the Listing Store Contract. The report generation service then evaluates the acquired data with the policy evaluation module based on the Policy Evaluation Contract. After receiving evaluated data, the report generation module generates reports as defined in the Report Generation Contract. These generated reports are stored in a dedicated storage via the report storage repository for potential analysis.
 
 ## Scope
 - In Scope:
