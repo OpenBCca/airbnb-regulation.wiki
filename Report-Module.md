@@ -71,7 +71,7 @@ Expected data:
 #### 2. **Policy Evaluation Contract:**
 Describes the data format sent to the policy evaluation module.
 
-Format: *need to agree on*
+Format: listing class
 
 Expected data:
 * Listing ID
@@ -81,7 +81,7 @@ Expected data:
 #### 3. **Report Generation Contract:**
 Specifies the input and output of report generation.
 
-Input format: *need to agree on*
+Input format: evaluated data class
 
 Output format: HTML
 
