@@ -33,7 +33,7 @@ The Report Module is responsible for generating reports for each individual list
 The architecture of report the generation module involves applying principles like abstraction and separation of concerns to facilitate potential changes in output formats or layouts in the future.
 
 ### Report Generation Service
-Report Generation Service architecture involves a constructor that initializes components such as a report generator, listing store, report store, and policy evaluator. The service's main method, evaluate_and_generate_report, orchestrates the process by retrieving listing data, evaluating data with the policy evaluator, generating a report, constructing a filename, and saving the report. 
+The architecture of the Report Generation Service involves a constructor that initializes components such as a report generator, listing store, report store, and policy evaluator. Additionally, it initializes an empty dictionary for combining evaluated data. The service's main method, evaluate_and_generate_report, orchestrates the process by retrieving listing data, evaluating data with the policy evaluator, adding evaluated data to the dictionary. The report generator then iterates through the dictionary, generating a single-file report containing all evaluated listings' data. The process includes constructing a filename and saving the report. 
 
 This design allows for easy replacement of individual components, ensuring flexibility and future-proofing against changes in report formats or storage methods.
 
@@ -44,10 +44,12 @@ class ReportGenerationService:
         self.listing_store = listing_store
         self.report_store = report_store
         self.policy_evaluator = policy_evaluator
+        self.evaluated_data_collection = {}
 
     def evaluate_and_generate_report(self, listing_id):
         data = self.listing_store.get_listing_data(listing_id)
         evaluated_data = self.policy_evaluator.evaluate(data)
+        self.evaluated_data_collection[listing_id] = evaluated_data
         report = self.report_generator.generate_report(evaluated_data)
         filename = f"report_{listing_id}.{self.report_generator.output_format}"
         self.report_store.save_report(report, filename)
