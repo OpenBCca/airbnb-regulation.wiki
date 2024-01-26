@@ -1,6 +1,6 @@
 ## Software Design Doc
 
-Status: Draft
+Status: Ready for Review
 
 Author: Nam Mai
 
@@ -41,9 +41,16 @@ The policy module contains policies that map to the corresponding Airbnb listing
 
 ![image](https://github.com/OpenBCca/airbnb-regulation/assets/32988140/47058664-3335-4204-9937-4fb13be88ac3)
 
+Edit: New architecture concerns with listing object instead of actual listing data
+![image](https://github.com/OpenBCca/airbnb-regulation/assets/32988140/852cd557-2246-4c14-842c-08c8ee85340f)
+
+
 The listing and policy mapping can be implemented with the Strategy Pattern, which focuses on isolating the policy for each listing info if we expand from registration number validation. Note that the API data layer is truncated in this diagram.
 
 ![image](https://github.com/OpenBCca/airbnb-regulation/assets/32988140/48ff2017-04ec-4106-be7c-69d2d4fed3fc)
+
+Edit: New design showing interaction between listing object and policies objects. 
+![image](https://github.com/OpenBCca/airbnb-regulation/assets/32988140/10e011e0-c22e-4a7c-a37c-32f4f313c7e0)
 
 ### Alternative Design
 
@@ -51,7 +58,18 @@ _TBD_
 
 ### Contracts
 
-This module takes input from the Report Module by processing the report (csv/json/excel) into a 2D tabular data format (e.g. pandas DataFrame). The table can then be appended with a column showing license number status and returned to the Report Module.
+Input from Report Module:
+- Listing object with the following attributes:
+	- Listing id
+	- Listing address
+	- Listing registration number
+	- Policy name (for MVP, restricting to registration number policies)
+	- Violation status
+
+Output to Report Module:
+- Return to Listing object:
+	- Policy name (for MVP, restricting to registration number policies)
+	- Violation status
 
 ### Testing Methods
 
