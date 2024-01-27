@@ -37,20 +37,13 @@ The policy module takes listings from report module, applies and processes appro
 
 ### Detailed Design
 
-The policy module contains policies that map to the corresponding Airbnb listing field. For the MVP, the objective is to verify each listing's license number. The license number status is determined by verifying matching license number (and house address) from a government official database, such as City of Vancouver Open Data Portal. Thus, a service/API handler is also needed in this module to call and pull data from the database.
+The policy module contains policies that map to the corresponding Airbnb listing field. For the MVP, the objective is to verify each listing's license number. The license number status is determined by verifying matching license number (and house address) from a government official database, such as City of Vancouver Open Data Portal. Thus, a service/API handler is also needed in this module to call and pull data from the database. After processing the policies, the results are returned to the report module.
 
-![image](https://github.com/OpenBCca/airbnb-regulation/assets/32988140/47058664-3335-4204-9937-4fb13be88ac3)
+![image](https://github.com/OpenBCca/airbnb-regulation/assets/32988140/6f937155-af65-459a-8c9b-431a15c19f83)
 
-Edit: New architecture concerns with listing object instead of actual listing data
-![image](https://github.com/OpenBCca/airbnb-regulation/assets/32988140/852cd557-2246-4c14-842c-08c8ee85340f)
+The listing and policy mapping can be implemented with the Strategy Pattern, which focuses on isolating the policy for each listing info if we expand from registration number validation. The result object contains list of violation for each listing. Note that the API data layer is truncated in this diagram.
 
-
-The listing and policy mapping can be implemented with the Strategy Pattern, which focuses on isolating the policy for each listing info if we expand from registration number validation. Note that the API data layer is truncated in this diagram.
-
-![image](https://github.com/OpenBCca/airbnb-regulation/assets/32988140/48ff2017-04ec-4106-be7c-69d2d4fed3fc)
-
-Edit: New design showing interaction between listing object and policies objects. 
-![image](https://github.com/OpenBCca/airbnb-regulation/assets/32988140/10e011e0-c22e-4a7c-a37c-32f4f313c7e0)
+![image](https://github.com/OpenBCca/airbnb-regulation/assets/32988140/5b5d62af-f68f-4be4-891c-136121a868cd)
 
 ### Alternative Design
 
@@ -63,13 +56,10 @@ Input from Report Module:
 	- Listing id
 	- Listing address
 	- Listing registration number
-	- Policy name (for MVP, restricting to registration number policies)
-	- Violation status
 
 Output to Report Module:
-- Return to Listing object:
-	- Policy name (for MVP, restricting to registration number policies)
-	- Violation status
+- Results object:
+	- List of violated policies
 
 ### Testing Methods
 
