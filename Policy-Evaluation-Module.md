@@ -51,13 +51,15 @@ _TBD_
 
 ### Contracts
 
-Input from Report Module:
+#### Input from Report Module:
 - Listing object with the following attributes:
 	- Listing id
 	- Listing address
 	- Listing registration number
 
-Output to Report Module:
+For MVP version, the above attributes are the focus. Other attributes such as Location, Number of rental days (per the diagram above) will be added in later stages.
+
+#### Output to Report Module:
 - Results object:
 	- List of violated policies
 
