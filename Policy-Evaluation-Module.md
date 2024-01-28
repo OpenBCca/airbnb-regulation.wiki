@@ -1,6 +1,6 @@
 ## Software Design Doc
 
-Status: Ready for Review
+Status: Approved (2024-01-27)
 
 Author: Nam Mai
 
