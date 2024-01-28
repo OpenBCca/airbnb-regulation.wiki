@@ -61,7 +61,9 @@ Contracts are established between components to ensure seamless interaction. Key
 #### 1. **Listing Store Contract:**
 Defines how data is fetched from the listing store.
 
-Format: CSV
+Format:
+- phase 1: mock array of listing objects
+- phase 2: CSV
 
 Expected data:
 * Listing ID
