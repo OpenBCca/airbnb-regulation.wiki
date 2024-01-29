@@ -39,7 +39,7 @@ This design allows for easy replacement of individual components, ensuring flexi
 
 ``` python
 class ReportGenerationService:
-    def __init__(self, report_generator, listing_store, report_store):
+    def __init__(self, report_generator, listing_store, report_store, policy_evaluator):
         self.report_generator = report_generator
         self.listing_store = listing_store
         self.report_store = report_store
@@ -50,7 +50,7 @@ class ReportGenerationService:
         data = self.listing_store.get_listing_data(listing_id)
         evaluated_data = self.policy_evaluator.evaluate(data)
         self.evaluated_data_collection[listing_id] = evaluated_data
-        report = self.report_generator.generate_report(evaluated_data)
+        report = self.report_generator.generate_report(self.evaluated_data_collection)
         filename = f"report_{listing_id}.{self.report_generator.output_format}"
         self.report_store.save_report(report, filename)
 ```
