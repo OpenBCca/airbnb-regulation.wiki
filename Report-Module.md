@@ -21,7 +21,7 @@ The Report Module is responsible for generating reports for each individual list
 
 ## Architecture Flow
 1. Fetch data from the listing store.
-2. Send fetched data to the policy evaluation module.
+2. Evaluate fetched data with the policy evaluation module.
 3. Receive evaluated data from the policy evaluation module.
 4. Generate report for each listing.
 5. Save generated reports.
