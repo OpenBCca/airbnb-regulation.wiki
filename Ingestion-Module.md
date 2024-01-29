@@ -34,9 +34,9 @@ The primary goal of this project is to gather comprehensive information on all A
 
 - Utilizing Puppeteer or Selenium for data scraping from Airbnb (Node.js)
 
-### Data Validator
+### Data Cleaner
 
-- Validates data before being handled by the repository
+- Cleans data before being handled by the repository. Eg. dealing with undefined and wrong types etc.
 
 ### Repository
 
