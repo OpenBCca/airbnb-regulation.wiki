@@ -1,6 +1,6 @@
 # Architecture for Report Module
 
-Status: Draft
+Status: Approved 01/29/2024
 
 Author: Alja Cekada
 
