@@ -1,4 +1,4 @@
-# Contributing to OpenBC-Web
+# Contributing to AirBnB Regulation Project
 
 ## Table of Contents
 
