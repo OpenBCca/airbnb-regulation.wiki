@@ -22,7 +22,7 @@ Then follow the steps outlined in the respective project module directory you wi
 
 ## Referencing the Style Guide
 
-Ensure that your contributions adhere to the project's style guide. The style guide details the coding conventions, formatting rules, and best practices to maintain a consistent codebase. Refer to the [Coding Style Guide]().
+Ensure that your contributions adhere to the project's style guide. The style guide details the coding conventions, formatting rules, and best practices to maintain a consistent codebase. Refer to the [Coding Style Guide](https://github.com/OpenBCca/airbnb-regulation/wiki/Coding-Style-Guide).
 
 ## Branch Naming Convention
 
