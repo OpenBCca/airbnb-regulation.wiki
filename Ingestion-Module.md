@@ -32,7 +32,7 @@ The primary goal of this project is to gather comprehensive information on all A
 
 ### Scraper
 
-- Utilizing Puppeteer or Selenium for data scraping from Airbnb (Node.js)
+- Utilizing Scrapy for data scraping from Airbnb (python)
 
 ### Data Cleaner
 
@@ -56,10 +56,16 @@ The primary goal of this project is to gather comprehensive information on all A
 
 - **Scraper:**
   - Utilize Selenium to test data scraping from Airbnb
+  - using scrapy's own testing utilities
+
 
 - **Data Validator:**
   - Implement Jest for data validation testing
+  - using scrapy's own testing utilities
 
 - **Repository:**
   - Use Jest to test the persistence of data
+  - using scrapy's own testing utilities
+
+
 
