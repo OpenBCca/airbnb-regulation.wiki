@@ -28,7 +28,7 @@ Ensure that your contributions adhere to the project's style guide. The style gu
 
 Follow the branch naming convention for clarity:
 
-**Feature branches:** `feature/description`
+**Feature branches:** `feature/module_name/description`
 
 ## Contributing Process
 
