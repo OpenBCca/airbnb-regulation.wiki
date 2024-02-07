@@ -70,7 +70,7 @@ To ensure consistent code formatting, the tool [ruff](https://astral.sh/ruff) ca
 1. Install `ruff` using pip:
 
 ```bash
-pip install ruff
+poetry add ruff
 ```
 2. To run Ruff as a linter, try any of the following:
 
