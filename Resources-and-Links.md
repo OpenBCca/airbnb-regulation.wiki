@@ -7,4 +7,5 @@
 * https://www.cbc.ca/news/canada/british-columbia/airbnb-bc-housing-1.7053382
 * https://vancouver.citynews.ca/2023/10/16/bc-airbnb-rentals-legislation/
 * https://opendata.vancouver.ca/explore/dataset/business-licences/table/?disjunctive.status&disjunctive.businesssubtype&sort=-licencenumber&q=24-153798
+* https://vancouversun.com/news/local-news/as-municipalities-hit-roadblocks-cracking-down-on-illegal-short-term-rentals-will-the-provinces-airbnb-police-have-more-teeth#:~:text=Short%2Dterm%20rental%20operators%20flouting,136%20so%20far%20this%20year.
 * https://docs.google.com/document/d/1dme5AeFx59RWSqZfNXmG8Dq9HozX48jBmsOzJT_FyFY/edit
